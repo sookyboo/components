@@ -70,8 +70,12 @@ extract() {
   fi
 
   if [[ ! "$DRYRUN" == "true" ]]; then
-    log info "Extraction successful, removing downloaded archive $archive"
-    rm "$archive"
+    if [[ -n "${WORKDIR:-}" && "$archive" == "$WORKDIR/"* ]]; then
+      log info "Extraction successful, removing temporary archive $archive"
+      rm "$archive"
+    else
+      log info "Extraction successful, keeping source archive outside build work dir: $archive"
+    fi
   else
     log info "Extraction successful, skipping downloaded archive remove for dry-run"
   fi

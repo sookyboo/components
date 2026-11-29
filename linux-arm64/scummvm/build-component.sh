@@ -23,7 +23,7 @@ fi
 
 cd "$components_root"
 export COMPONENT_ARTIFACTS_DIR="$artifact_dir"
-bash "$components_root/automation-tools/alchemist/alchemist.sh" \
+ALCHEMIST_FLATPAK_MODE=directory bash "$components_root/automation-tools/alchemist/alchemist.sh" \
   --file "$script_dir/component_recipe.json" \
   --versions "$script_dir/desired_versions.sh" \
   --output "$workdir"
