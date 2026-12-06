@@ -42,6 +42,7 @@ transmute() {
   if [[ -d "$WORKDIR" ]]; then # If a workdir already exists, clear it
     rm -rf "$WORKDIR"
   fi
+  mkdir -p "$WORKDIR"
 
   case "$ALCHEMIST_FLATPAK_MODE" in
     install)
